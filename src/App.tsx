@@ -70,6 +70,12 @@ const PROJECTS = [
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
+  const env = {
+    github: import.meta.env.VITE_GITHUB ?? '#',
+    linkedIn: import.meta.env.VITE_LINKEDIN ?? '#',
+    email: import.meta.env.VITE_EMAIL ?? 'hello@example.com',
+    location: import.meta.env.VITE_LOCATION ?? 'Remote',
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -106,8 +112,8 @@ export default function App() {
             animate={{ opacity: 1, x: 0 }}
             className="flex items-center gap-4"
           >
-            <a href="#" className="p-2 hover:bg-slate-800 rounded-full transition-colors"><Github className="w-5 h-5" /></a>
-            <a href="#" className="p-2 hover:bg-slate-800 rounded-full transition-colors"><Linkedin className="w-5 h-5" /></a>
+            <a href={env.github} className="p-2 hover:bg-slate-800 rounded-full transition-colors"><Github className="w-5 h-5" /></a>
+            <a href={env.linkedIn} className="p-2 hover:bg-slate-800 rounded-full transition-colors"><Linkedin className="w-5 h-5" /></a>
           </motion.div>
         </div>
       </nav>
@@ -263,7 +269,7 @@ export default function App() {
                   </div>
                   <div>
                     <p className="text-sm text-slate-500">Email Me</p>
-                    <p className="font-bold">hello@devportfolio.com</p>
+                    <p className="font-bold">{env.email}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
@@ -272,7 +278,7 @@ export default function App() {
                   </div>
                   <div>
                     <p className="text-sm text-slate-500">Location</p>
-                    <p className="font-bold">San Francisco, CA (Remote)</p>
+                    <p className="font-bold">{env.location}</p>
                   </div>
                 </div>
               </div>
