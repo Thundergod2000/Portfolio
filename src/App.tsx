@@ -25,51 +25,54 @@ import {
 
 const SKILLS = [
   {
-    category: "Frontend",
+    category: "Business Enablement",
     icon: <Layout className="w-6 h-6" />,
-    items: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Framer Motion", "Redux"]
+    items: ["Workflow Design", "Process Automation", "Stakeholder Alignment", "Requirement Mapping"]
   },
   {
-    category: "Backend",
+    category: "Product & Data",
     icon: <Server className="w-6 h-6" />,
-    items: ["Node.js", "Express", "Python", "Go", "PostgreSQL", "MongoDB", "Redis"]
+    items: ["Operational Dashboards", "CRM Integrations", "Reporting Systems", "Customer Insights"]
   },
   {
-    category: "DevOps & Tools",
+    category: "Delivery & Scale",
     icon: <Cpu className="w-6 h-6" />,
-    items: ["Docker", "AWS", "CI/CD", "Git", "Kubernetes", "Linux"]
+    items: ["React", "Node.js", "Cloud Platforms", "APIs", "CI/CD"]
   }
 ];
 
 const PROJECTS = [
   {
-    title: "E-Commerce Microservices",
-    description: "A scalable e-commerce platform built with Node.js microservices, RabbitMQ, and React.",
-    tech: ["Node.js", "RabbitMQ", "React", "Docker"],
+    title: "Operations Automation Platform",
+    description: "Streamlined repetitive workflows and approvals, reducing manual effort and speeding up execution for business teams.",
+    tech: ["Automation", "React", "APIs", "Cloud"],
     link: "#",
     github: "#",
-    image: "https://picsum.photos/seed/ecommerce/800/450"
+    image: "https://picsum.photos/seed/ops/800/450"
   },
   {
-    title: "Real-time Analytics Dashboard",
-    description: "High-performance dashboard visualizing live data streams using WebSockets and D3.js.",
-    tech: ["TypeScript", "Socket.io", "D3.js", "Redis"],
+    title: "Customer Insights Dashboard",
+    description: "Delivered a clear reporting layer so leadership could act on performance data without waiting on manual reporting.",
+    tech: ["Dashboards", "Analytics", "Data Integration", "UX"],
     link: "#",
     github: "#",
-    image: "https://picsum.photos/seed/analytics/800/450"
+    image: "https://picsum.photos/seed/insights/800/450"
   },
   {
-    title: "AI Content Platform",
-    description: "Full-stack application integrating Gemini API for automated content generation and management.",
-    tech: ["Next.js", "Gemini AI", "PostgreSQL", "Tailwind"],
+    title: "Digital Service Portal",
+    description: "Created a self-service experience that improved customer support efficiency and strengthened digital engagement.",
+    tech: ["Portal", "User Experience", "Integrations", "Scalability"],
     link: "#",
     github: "#",
-    image: "https://picsum.photos/seed/ai/800/450"
+    image: "https://picsum.photos/seed/portal/800/450"
   }
 ];
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
   const env = {
     github: import.meta.env.VITE_GITHUB ?? '#',
     linkedIn: import.meta.env.VITE_LINKEDIN ?? '#',
@@ -83,6 +86,33 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setIsSubmitting(true);
+    setFeedback(null);
+
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL ?? 'http://localhost:8000'}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.detail || 'Unable to send message right now.');
+      }
+
+      setFeedback('Message sent successfully. I will get back to you soon.');
+      setFormData({ name: '', email: '', message: '' });
+    } catch (error) {
+      setFeedback(error instanceof Error ? error.message : 'Unable to send message right now.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <div className="min-h-screen selection:bg-blue-500/30">
       {/* Navigation */}
@@ -93,10 +123,10 @@ export default function App() {
             animate={{ opacity: 1, x: 0 }}
             className="text-xl font-bold tracking-tighter flex items-center gap-2"
           >
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-emerald-500 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-linear-to-br from-blue-500 to-emerald-500 rounded-lg flex items-center justify-center">
               <Terminal className="w-5 h-5 text-white" />
             </div>
-            <span>Dev<span className="text-blue-400">Portfolio</span></span>
+            <span><span className="text-blue-400">Portfolio</span></span>
           </motion.div>
           
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
@@ -112,8 +142,8 @@ export default function App() {
             animate={{ opacity: 1, x: 0 }}
             className="flex items-center gap-4"
           >
-            <a href={env.github} className="p-2 hover:bg-slate-800 rounded-full transition-colors"><Github className="w-5 h-5" /></a>
-            <a href={env.linkedIn} className="p-2 hover:bg-slate-800 rounded-full transition-colors"><Linkedin className="w-5 h-5" /></a>
+            <a href={env.github} target='_blank' rel="noopener noreferrer" className="p-2 hover:bg-slate-800 rounded-full transition-colors"><Github className="w-5 h-5" /></a>
+            <a href={env.linkedIn} target='_blank' rel="noopener noreferrer" className="p-2 hover:bg-slate-800 rounded-full transition-colors"><Linkedin className="w-5 h-5" /></a>
           </motion.div>
         </div>
       </nav>
@@ -133,21 +163,21 @@ export default function App() {
               transition={{ duration: 0.5 }}
             >
               <span className="inline-block px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold tracking-wider uppercase mb-6 border border-blue-500/20">
-                Available for new opportunities
+                Business-focused technology partner
               </span>
               <h1 className="text-5xl lg:text-7xl font-bold tracking-tight mb-8 leading-[1.1]">
-                Building <span className="gradient-text">robust</span> digital experiences from <span className="italic font-serif">front</span> to <span className="italic font-serif">back</span>.
+                Turning <span className="gradient-text">business challenges</span> into practical digital solutions with measurable impact.
               </h1>
               <p className="text-xl text-slate-400 mb-10 leading-relaxed">
-                I'm a Full-Stack Developer specializing in building scalable web applications with modern technologies. I bridge the gap between design and infrastructure.
+                Technology is applied where it matters most: streamlining operations, strengthening decision-making, and accelerating outcomes that support growth.
               </p>
               
               <div className="flex flex-wrap gap-4">
                 <button className="px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-500/20 flex items-center gap-2">
-                  View Projects <ChevronDown className="w-4 h-4" />
+                  Explore Solutions <ChevronDown className="w-4 h-4" />
                 </button>
                 <button className="px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl border border-slate-800 transition-all">
-                  Contact Me
+                  Let’s Talk
                 </button>
               </div>
             </motion.div>
@@ -160,14 +190,14 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div>
-              <h2 className="text-3xl font-bold mb-4">Technical Expertise</h2>
+              <h2 className="text-3xl font-bold mb-4">Enabling Business Growth Through Technology</h2>
               <p className="text-slate-400 max-w-xl">
-                A comprehensive toolkit developed through years of building production-grade applications.
+                Business priorities are translated into practical solutions that reduce friction, improve visibility, and elevate customer experience.
               </p>
             </div>
             <div className="flex items-center gap-2 text-blue-400 font-mono text-sm">
               <Code2 className="w-4 h-4" />
-              <span>Full Stack Mastery</span>
+              <span>Solution-focused delivery</span>
             </div>
           </div>
 
@@ -202,9 +232,9 @@ export default function App() {
       <section id="projects" className="py-24">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold mb-4">Featured Work</h2>
+            <h2 className="text-3xl font-bold mb-4">Practical Solutions with Business Impact</h2>
             <p className="text-slate-400 max-w-2xl mx-auto">
-              A selection of projects that demonstrate my ability to solve complex problems and deliver high-quality software.
+              Each engagement is shaped around a clear business goal: reduce effort, improve visibility, and help teams operate with more confidence.
             </p>
           </div>
 
@@ -257,9 +287,9 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="glass-card p-8 lg:p-16 grid grid-cols-1 lg:grid-cols-2 gap-16">
             <div>
-              <h2 className="text-4xl font-bold mb-6">Let's build something <span className="text-blue-400">extraordinary</span>.</h2>
+              <h2 className="text-4xl font-bold mb-6">Addressing <span className="text-blue-400">real business challenges</span> with focused digital solutions.</h2>
               <p className="text-slate-400 text-lg mb-10">
-                I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                From operational efficiency to customer experience and better visibility, the right technology can create lasting business advantage.
               </p>
               
               <div className="space-y-6">
@@ -284,23 +314,53 @@ export default function App() {
               </div>
             </div>
 
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-slate-400">Name</label>
-                  <input type="text" className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" placeholder="John Doe" />
+                  <input
+                    type="text"
+                    value={formData.name}
+                    onChange={(event) => setFormData((current) => ({ ...current, name: event.target.value }))}
+                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    placeholder="John Doe"
+                    required
+                  />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-slate-400">Email</label>
-                  <input type="email" className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" placeholder="john@example.com" />
+                  <input
+                    type="email"
+                    value={formData.email}
+                    onChange={(event) => setFormData((current) => ({ ...current, email: event.target.value }))}
+                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    placeholder="john@example.com"
+                    required
+                  />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-400">Message</label>
-                <textarea rows={4} className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all resize-none" placeholder="Your message here..." />
+                <textarea
+                  rows={4}
+                  value={formData.message}
+                  onChange={(event) => setFormData((current) => ({ ...current, message: event.target.value }))}
+                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all resize-none"
+                  placeholder="Your message here..."
+                  required
+                />
               </div>
-              <button className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2">
-                Send Message <Send className="w-4 h-4" />
+              {feedback ? (
+                <p className={`text-sm ${feedback.includes('successfully') ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  {feedback}
+                </p>
+              ) : null}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full py-4 bg-blue-600 hover:bg-blue-500 disabled:opacity-70 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2"
+              >
+                {isSubmitting ? 'Sending...' : 'Send Message'} <Send className="w-4 h-4" />
               </button>
             </form>
           </div>
@@ -311,7 +371,7 @@ export default function App() {
       <footer className="py-12 border-t border-slate-900">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-slate-500 text-sm">
-            © 2026 Full-Stack Dev Portfolio. Built with React & Tailwind.
+            © 2026 Business Technology Solutions. Built for impact, clarity, and growth.
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-slate-500 hover:text-white transition-colors"><Github className="w-5 h-5" /></a>
