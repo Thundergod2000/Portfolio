@@ -149,7 +149,7 @@ export default function App() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+      <section id="about" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 opacity-20 pointer-events-none">
           <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500 rounded-full blur-[128px]" />
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-500 rounded-full blur-[128px]" />
@@ -374,9 +374,9 @@ export default function App() {
             © 2026 Business Technology Solutions. Built for impact, clarity, and growth.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-slate-500 hover:text-white transition-colors"><Github className="w-5 h-5" /></a>
-            <a href="#" className="text-slate-500 hover:text-white transition-colors"><Linkedin className="w-5 h-5" /></a>
-            <a href="#" className="text-slate-500 hover:text-white transition-colors"><Mail className="w-5 h-5" /></a>
+            <a href={env.github} className="text-slate-500 hover:text-white transition-colors"><Github className="w-5 h-5" /></a>
+            <a href={env.linkedIn} className="text-slate-500 hover:text-white transition-colors"><Linkedin className="w-5 h-5" /></a>
+            <a href={env.email} className="text-slate-500 hover:text-white transition-colors"><Mail className="w-5 h-5" /></a>
           </div>
         </div>
       </footer>
