@@ -5,7 +5,9 @@ export interface PortfolioEnv {
   location: string;
 }
 
-export const NAV_ITEMS = ['About', 'Skills', 'Experience', 'Projects', 'Contact'];
+export const NAV_ITEMS = ['Work', 'Experience', 'Contact'];
+
+export const HERO_PHOTO_CREDIT = 'Brett Sayles / Pexels';
 
 export const SKILLS = [
   {
@@ -47,19 +49,14 @@ export const PROJECTS: Project[] = [
 ];
 
 export const EXPERIENCE = [
-  
   {
     company: 'TCS',
     period: 'Jan 2022 to present',
     highlights: [
-      'Built an onboarding portal used by business users to onboard VIN data.',
+      'Lead application developer on an automotive client project: AWS server management, Next.js/Node.js work on legacy apps, and POCs.',
       'Built an application health check app tracking 20 batches on AWS and on-prem with daily email reports; it flagged a batch failure, leading to about 10% cost saving.',
-      'Lead application developer on an automotive client project: AWS server management, Next.js/Node.js work on legacy apps, POCs.',
-      'Supporting batches which run millions of records each day and managing incidents in between teams',
-      'Build an AI chatbot which answers teams query about internal documents based on RAG on Databricks',
-      'From 0 to Prod a Log Analysis dashboard which stores batch\'s logs similar to Splunk',
-      'AI Agents which reviews committed code and saves tokens using RTK',
-      'AI Agents from Scratch for ESQL Broker Application which debugs and explains codebase'
+      'Built an AI chatbot that answers team queries about internal documents using RAG on Databricks.',
+      'Built a log analysis dashboard from 0 to production, storing batch logs similar to Splunk.',
     ],
-  }  
+  },
 ];

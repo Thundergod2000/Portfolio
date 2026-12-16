@@ -7,15 +7,41 @@ interface FooterProps {
 
 export default function Footer({ env }: FooterProps) {
   return (
-    <footer className="py-12 border-t border-border">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-        <p className="text-muted text-sm">
-          © 2026 Madhu Dora
-        </p>
-        <div className="flex gap-6">
-          <a href={env.github} aria-label="GitHub" className="text-muted hover:text-accent transition-colors"><Github className="w-5 h-5" /></a>
-          <a href={env.linkedIn} aria-label="LinkedIn" className="text-muted hover:text-accent transition-colors"><Linkedin className="w-5 h-5" /></a>
-          <a href={`mailto:${env.email}`} aria-label="Email" className="text-muted hover:text-accent transition-colors"><Mail className="w-5 h-5" /></a>
+    <footer className="border-t border-border">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 text-sm text-muted md:flex-row md:items-center md:justify-between">
+        <p>© 2026 Madhu Dora</p>
+        <div className="flex items-center gap-1">
+          {env.github ? (
+            <a
+              href={env.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="p-2 transition-colors hover:text-accent"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+          ) : null}
+          {env.linkedIn ? (
+            <a
+              href={env.linkedIn}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="p-2 transition-colors hover:text-accent"
+            >
+              <Linkedin className="h-4 w-4" />
+            </a>
+          ) : null}
+          {env.email ? (
+            <a
+              href={`mailto:${env.email}`}
+              aria-label="Email"
+              className="p-2 transition-colors hover:text-accent"
+            >
+              <Mail className="h-4 w-4" />
+            </a>
+          ) : null}
         </div>
       </div>
     </footer>

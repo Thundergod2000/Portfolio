@@ -1,127 +1,104 @@
-import { useState, type FormEvent } from 'react';
-import { Globe, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import type { PortfolioEnv } from '../data';
 
 interface ContactProps {
-  env: Pick<PortfolioEnv, 'email' | 'location'>;
+  env: Pick<PortfolioEnv, 'email' | 'location' | 'github' | 'linkedIn'>;
 }
 
 export default function Contact({ env }: ContactProps) {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [feedback, setFeedback] = useState<string | null>(null);
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setIsSubmitting(true);
-    setFeedback(null);
-
-    try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL ?? 'http://localhost:8000'}/api/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.detail || 'Unable to send message right now.');
-      }
-
-      setFeedback('Message sent successfully. I will get back to you soon.');
-      setFormData({ name: '', email: '', message: '' });
-    } catch (error) {
-      setFeedback(error instanceof Error ? error.message : 'Unable to send message right now.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
-    <section id="contact" className="py-16 md:py-24 bg-surface/50">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="bg-surface border border-border rounded-xl p-8 lg:p-16 grid grid-cols-1 lg:grid-cols-2 gap-16">
+    <section id="contact" className="scroll-mt-16 border-t border-border">
+      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div>
-            <h2 className="text-4xl font-bold mb-6">Addressing <span className="text-accent">real business challenges</span> with focused digital solutions.</h2>
-            <p className="text-muted text-lg mb-10">
-              From operational efficiency to customer experience and better visibility, the right technology can create lasting business advantage.
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">Contact</p>
+            <h2 className="mt-4 max-w-xl text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              Let&rsquo;s talk about your next project.
+            </h2>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-muted">
+              Have a project or role in mind? Reach out by email, or connect on LinkedIn and GitHub.
             </p>
-
-            <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center text-accent">
-                  <Mail className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted">Email Me</p>
-                  <p className="font-bold">{env.email}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center text-accent">
-                  <Globe className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted">Location</p>
-                  <p className="font-bold">{env.location}</p>
-                </div>
-              </div>
-            </div>
           </div>
 
-          <form className="space-y-6" onSubmit={handleSubmit}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label htmlFor="contact-name" className="text-sm font-medium text-muted">Name</label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  value={formData.name}
-                  onChange={(event) => setFormData((current) => ({ ...current, name: event.target.value }))}
-                  className="w-full bg-bg border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent transition-all"
-                  placeholder="John Doe"
-                  required
-                />
-              </div>
-              <div className="space-y-2">
-                <label htmlFor="contact-email" className="text-sm font-medium text-muted">Email</label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  value={formData.email}
-                  onChange={(event) => setFormData((current) => ({ ...current, email: event.target.value }))}
-                  className="w-full bg-bg border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent transition-all"
-                  placeholder="john@example.com"
-                  required
-                />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <label htmlFor="contact-message" className="text-sm font-medium text-muted">Message</label>
-              <textarea
-                id="contact-message"
-                rows={4}
-                value={formData.message}
-                onChange={(event) => setFormData((current) => ({ ...current, message: event.target.value }))}
-                className="w-full bg-bg border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent transition-all resize-none"
-                placeholder="Your message here..."
-                required
-              />
-            </div>
-            {feedback ? (
-              <p className={`text-sm ${feedback.includes('successfully') ? 'text-success' : 'text-danger'}`}>
-                {feedback}
-              </p>
-            ) : null}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full py-4 bg-accent hover:bg-accent/90 disabled:opacity-70 text-bg font-bold rounded-xl transition-all flex items-center justify-center gap-2"
-            >
-              {isSubmitting ? 'Sending...' : 'Send Message'} <Send className="w-4 h-4" />
-            </button>
-          </form>
+          <div className="border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+            <ul>
+              {env.email ? (
+                <li className="border-b border-border">
+                  <a
+                    href={`mailto:${env.email}`}
+                    className="group flex items-center justify-between gap-4 py-4"
+                  >
+                    <span>
+                      <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                        Email
+                      </span>
+                      <span className="mt-1 block break-all text-text transition-colors group-hover:text-accent">
+                        {env.email}
+                      </span>
+                    </span>
+                    <Mail className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-accent" />
+                  </a>
+                </li>
+              ) : null}
+              {env.location ? (
+                <li className="flex items-center justify-between gap-4 border-b border-border py-4">
+                  <span>
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                      Location
+                    </span>
+                    <span className="mt-1 block text-text">{env.location}</span>
+                  </span>
+                  <MapPin className="h-4 w-4 shrink-0 text-muted" />
+                </li>
+              ) : null}
+              {env.linkedIn ? (
+                <li className="border-b border-border">
+                  <a
+                    href={env.linkedIn}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4 py-4"
+                  >
+                    <span>
+                      <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                        LinkedIn
+                      </span>
+                      <span className="mt-1 block text-text transition-colors group-hover:text-accent">
+                        Connect
+                      </span>
+                    </span>
+                    <span className="flex items-center gap-2 text-muted transition-colors group-hover:text-accent">
+                      <Linkedin className="h-4 w-4" />
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </a>
+                </li>
+              ) : null}
+              {env.github ? (
+                <li className="border-b border-border">
+                  <a
+                    href={env.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4 py-4"
+                  >
+                    <span>
+                      <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                        GitHub
+                      </span>
+                      <span className="mt-1 block text-text transition-colors group-hover:text-accent">
+                        View repositories
+                      </span>
+                    </span>
+                    <span className="flex items-center gap-2 text-muted transition-colors group-hover:text-accent">
+                      <Github className="h-4 w-4" />
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </a>
+                </li>
+              ) : null}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
