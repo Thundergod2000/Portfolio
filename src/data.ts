@@ -45,6 +45,7 @@ export const PROJECTS: Project[] = [
     built: 'A Trello-style app with boards, organisations, and file/image uploads.',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     github: 'https://github.com/Thundergod2000/Trello-dev',
+    live: 'https://trello-dev-teal.vercel.app/',
   },
 ];
 
